@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Bookmark Manager
 
-## Getting Started
+A production-ready bookmark manager built with Next.js + Supabase that allows users to securely save and manage personal bookmarks with Google OAuth authentication and real-time updates.
 
-First, run the development server:
+This project focuses on authentication, data security, real-time systems, and deployment — not just UI.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Live Demo
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+https://bookmark-manager-theta-plum.vercel.app/
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Google OAuth login (No email/password)
 
-## Learn More
+Add bookmark (Title + URL)
 
-To learn more about Next.js, take a look at the following resources:
+Private user data (Row Level Security)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Environment-based configuration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Frontend
 
-## Deploy on Vercel
+Next.js (App Router)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+React Hooks
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Backend / Database
+
+Supabase (PostgreSQL)
+
+Supabase Auth (Google OAuth)
+
+Supabase Realtime
+
+## Deployment
+
+Vercel
+
+## Project Structure
+
+bookmark-manager/
+│── app/
+│── components/
+│── lib/
+│── public/
+│── .env.local
+│── README.md
+
+## Challenges Faced & Solutions
+
+1. OAuth Login Stuck on "Authenticating"
+
+Problem : Google login was slow or stuck after deployment.
+
+Cause: Incorrect redirect URL and missing environment variables.
+
+Solution: Configured correct OAuth callback URL in Supabase
+
+          Added environment variables in Vercel
+
+          Redeployed application
+
+2. Deployment Failures on Vercel
+
+Problem: Build errors due to missing environment variables.
+
+Solution: Moved secrets to Vercel Environment Settings
+
+          Used .env.local for local development
+
+3. User Data Exposure Risk
+
+Problem: Potential access to other users' bookmarks.
+
+Solution: Enabled Row Level Security
+
+          Added policy restricting access by user_id
